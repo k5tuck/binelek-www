@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-04-20T00:00:00Z",
+  "products": [
+    {
+      "id": "vigil",
+      "state": "operational",
+      "note": "All systems operational"
+    },
+    {
+      "id": "signal",
+      "state": "not-launched",
+      "note": "Launching later in 2026"
+    },
+    {
+      "id": "compliance",
+      "state": "not-launched",
+      "note": "Launching Q3 2026"
+    },
+    {
+      "id": "treasury",
+      "state": "not-launched",
+      "note": "Launching Q1 2027"
+    }
+  ],
+  "incidents": []
+}

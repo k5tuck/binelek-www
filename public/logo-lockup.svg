@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48">
+  <defs>
+    <linearGradient id="lockupGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="hsl(43 55% 54%)"></stop>
+      <stop offset="100%" stop-color="hsl(43 55% 40%)"></stop>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="10" width="28" height="28" rx="7" fill="url(#lockupGold)"></rect>
+  <g transform="translate(13 16)" stroke="hsl(228 26% 7%)" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 1L1 4l6 3 6-3-6-3z"></path>
+    <path d="M1 10l6 3 6-3"></path>
+    <path d="M1 7l6 3 6-3"></path>
+  </g>
+  <text x="44" y="30" font-family="&#39;Playfair Display&#39;, Georgia, serif" font-weight="700" font-size="22" letter-spacing="-0.02em" fill="#E8E2D5">Vigil</text>
+  <circle cx="103" cy="22" r="2.5" fill="hsl(158 35% 45%)"></circle>
+  <text x="44" y="42" font-family="Inter, system-ui, sans-serif" font-size="9" letter-spacing="0.08em" fill="#6B7280">by Binelek</text>
+</svg>
