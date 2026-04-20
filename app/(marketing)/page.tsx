@@ -7,6 +7,9 @@ import { ManifestoSection } from "@/components/marketing/ManifestoSection";
 import { MIcon } from "@/components/icons/MIcon";
 import { FeatureList } from "@/components/marketing/FeatureList";
 import { buildMetadata } from "@/lib/seo";
+import { getProduct } from "@/lib/products";
+
+const vigil = getProduct("vigil");
 
 export const metadata = buildMetadata({ path: "/" });
 
@@ -92,11 +95,24 @@ export default function HomePage() {
             sub="The roadmap is open. Every feature lands on the same engine, in a predictable quarter, with no surprises."
           />
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/roadmap" className="btn-gold">
-              Read the roadmap <MIcon name="arrow" size={14} strokeWidth={2} />
+            {vigil.site ? (
+              <a
+                href={vigil.site}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold"
+              >
+                Visit Vigil{" "}
+                <MIcon name="external" size={12} strokeWidth={2} />
+              </a>
+            ) : null}
+            <Link href="/roadmap" className="btn-ghost">
+              Read the roadmap{" "}
+              <MIcon name="arrow" size={12} strokeWidth={2} />
             </Link>
             <Link href="/status" className="btn-ghost">
-              See live status <MIcon name="arrow" size={12} strokeWidth={2} />
+              See live status{" "}
+              <MIcon name="arrow" size={12} strokeWidth={2} />
             </Link>
           </div>
         </Container>

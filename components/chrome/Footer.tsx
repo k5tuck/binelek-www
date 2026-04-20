@@ -1,16 +1,21 @@
 import Link from "next/link";
 import { Container } from "./Container";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { MIcon } from "@/components/icons/MIcon";
+import { PRODUCTS } from "@/lib/products";
 
-const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] = [
+type FooterLink = { href: string; label: string; external?: boolean };
+
+const PRODUCT_LINKS: FooterLink[] = PRODUCTS.map((p) =>
+  p.site
+    ? { href: p.site, label: p.name, external: true }
+    : { href: p.href, label: p.name },
+);
+
+const COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Products",
-    links: [
-      { href: "/products/vigil", label: "Vigil" },
-      { href: "/products/signal", label: "Signal" },
-      { href: "/products/compliance", label: "Compliance" },
-      { href: "/products/treasury", label: "Treasury" },
-    ],
+    links: PRODUCT_LINKS,
   },
   {
     heading: "Company",
@@ -49,12 +54,28 @@ export function Footer() {
                 <ul className="flex flex-col gap-1.5">
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        className="text-[13px] text-muted-foreground transition-colors hover:text-gold"
-                      >
-                        {l.label}
-                      </Link>
+                      {l.external ? (
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[13px] text-muted-foreground transition-colors hover:text-gold"
+                        >
+                          {l.label}
+                          <MIcon
+                            name="external"
+                            size={10}
+                            strokeWidth={2}
+                          />
+                        </a>
+                      ) : (
+                        <Link
+                          href={l.href}
+                          className="text-[13px] text-muted-foreground transition-colors hover:text-gold"
+                        >
+                          {l.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

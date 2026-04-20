@@ -92,9 +92,20 @@ export default function VigilPage() {
                 actually carry the trade.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/status#vigil" className="btn-gold">
+                {product.site ? (
+                  <a
+                    href={product.site}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold"
+                  >
+                    Visit Vigil{" "}
+                    <MIcon name="external" size={12} strokeWidth={2} />
+                  </a>
+                ) : null}
+                <Link href="/status#vigil" className="btn-ghost">
                   See live status{" "}
-                  <MIcon name="arrow" size={14} strokeWidth={2} />
+                  <MIcon name="arrow" size={12} strokeWidth={2} />
                 </Link>
                 <Link href="/roadmap" className="btn-ghost">
                   Vigil roadmap{" "}
@@ -172,6 +183,38 @@ export default function VigilPage() {
           </div>
         </Container>
       </section>
+
+      {product.site ? (
+        <section className="relative py-14 md:py-20">
+          <Container>
+            <div className="card-surface relative overflow-hidden p-10 md:p-14">
+              <Eyebrow tone="gold">Vigil &middot; Full story</Eyebrow>
+              <h2 className="h-section mt-3 max-w-[700px]">
+                The full story lives at vigil.binelek.io.
+              </h2>
+              <p className="mt-5 max-w-[620px] text-[16px] leading-[1.6] text-subtle">
+                Vigil has its own site with pricing, the live dashboard tour,
+                and sign-up. Head there when you are ready to connect a broker.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href={product.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold"
+                >
+                  Visit Vigil{" "}
+                  <MIcon name="external" size={12} strokeWidth={2} />
+                </a>
+                <Link href="/roadmap" className="btn-ghost">
+                  Vigil roadmap{" "}
+                  <MIcon name="arrow" size={12} strokeWidth={2} />
+                </Link>
+              </div>
+            </div>
+          </Container>
+        </section>
+      ) : null}
     </>
   );
 }

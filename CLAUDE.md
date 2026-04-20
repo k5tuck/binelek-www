@@ -55,6 +55,14 @@ tile.
 - Products are defined once in `lib/products.ts`. Everything reads from that
   array. Pulse is expressed as a feature on the Vigil entry&mdash;not as a
   separate entry.
+- Each product's external marketing site lives on `Product.site`. Use `site`
+  for primary "Visit X" CTAs; open them in a new tab with
+  `rel="noopener noreferrer"` and the `external` glyph
+  (`<MIcon name="external" />`). Internal links (the umbrella summary at
+  `/products/<id>`, "Learn more", footer rows for products without their own
+  site yet) keep using `href` and `next/link`. Never hardcode
+  `https://vigil.binelek.io` in a component &mdash; read it from the product
+  entry.
 
 ## Status
 

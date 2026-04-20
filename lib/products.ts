@@ -13,6 +13,7 @@ export type Product = {
   tagline: string;
   blurb: string;
   href: string;
+  site?: string;
   status: ProductStatus;
   features: string[];
   icon: string;
@@ -27,6 +28,7 @@ export const PRODUCTS: Product[] = [
     blurb:
       "The trader-facing cockpit. Aggregate positions across every broker, compute live risk, and get alerted before a limit breaks.",
     href: "/products/vigil",
+    site: "https://vigil.binelek.io",
     status: { state: "live", label: "Live" },
     features: [
       "Pulse — integrated broker-aggregated exposure, shipped with v1",

@@ -38,19 +38,32 @@ export function ProductCard({ product, emphasizeLive = true }: Props) {
         {product.blurb}
       </p>
 
-      <div className="mt-6 flex items-center justify-between gap-4 border-t border-border/70 pt-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
         <Link
           href={product.href}
           className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-cream transition-colors hover:text-gold"
         >
           Learn more <MIcon name="arrow" size={12} strokeWidth={2} />
         </Link>
-        <Link
-          href={`/status#${product.id}`}
-          className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground transition-colors hover:text-gold"
-        >
-          Status <MIcon name="arrow" size={10} strokeWidth={2} />
-        </Link>
+        <div className="flex items-center gap-5">
+          {product.site ? (
+            <a
+              href={product.site}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-gold transition-colors hover:text-cream"
+            >
+              Visit {product.name}{" "}
+              <MIcon name="external" size={10} strokeWidth={2} />
+            </a>
+          ) : null}
+          <Link
+            href={`/status#${product.id}`}
+            className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground transition-colors hover:text-gold"
+          >
+            Status <MIcon name="arrow" size={10} strokeWidth={2} />
+          </Link>
+        </div>
       </div>
     </article>
   );

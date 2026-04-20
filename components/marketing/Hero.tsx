@@ -3,6 +3,9 @@ import { Container } from "@/components/chrome/Container";
 import { Eyebrow } from "./Eyebrow";
 import { MIcon } from "@/components/icons/MIcon";
 import { PulseDot } from "@/components/brand/PulseDot";
+import { getProduct } from "@/lib/products";
+
+const vigil = getProduct("vigil");
 
 export function Hero() {
   return (
@@ -32,9 +35,20 @@ export function Hero() {
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Link href="/products/vigil" className="btn-gold">
-            Try Vigil <MIcon name="arrow" size={14} strokeWidth={2} />
-          </Link>
+          {vigil.site ? (
+            <a
+              href={vigil.site}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-gold"
+            >
+              Visit Vigil <MIcon name="external" size={12} strokeWidth={2} />
+            </a>
+          ) : (
+            <Link href={vigil.href} className="btn-gold">
+              Visit Vigil <MIcon name="arrow" size={14} strokeWidth={2} />
+            </Link>
+          )}
           <Link href="/roadmap" className="btn-ghost">
             See the roadmap <MIcon name="arrow" size={12} strokeWidth={2} />
           </Link>
